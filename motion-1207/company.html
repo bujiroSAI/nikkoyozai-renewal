@@ -62,7 +62,7 @@
   #intro h1 b{color:var(--acc);font-weight:inherit}
 
   /* 社長メッセージ */
-  #message{padding:10vh 4vw;display:grid;grid-template-columns:1fr 1.4fr;gap:5vw;align-items:start}
+  #message{padding:20vh 4vw 10vh;display:grid;grid-template-columns:1fr 1.4fr;gap:5vw;align-items:start}
   .portrait{
     aspect-ratio:4/5;border-radius:18px;position:relative;overflow:hidden;
     background:linear-gradient(160deg,#E7EAEE,#C9CFD8);
@@ -208,13 +208,6 @@
   </div>
 </div>
 
-<section id="intro">
-  <div class="eyebrow">会社案内・沿革 — COMPANY</div>
-  <h1>
-    <span class="line"><em>半世紀、<b>同じ町で</b>。</em></span>
-  </h1>
-</section>
-
 <section id="message">
   <div>
     <div class="eyebrow" style="margin-bottom:3vh">01 — 代表メッセージ</div>
@@ -232,7 +225,7 @@
   <table class="rev">
     <tr><th>社名</th><td>株式会社日光溶材</td></tr>
     <tr><th>設立</th><td>1971年（昭和46年）8月</td></tr>
-    <tr><th>所在地</th><td>埼玉県川口市（詳細住所はサンプル省略）</td></tr>
+    <tr><th>所在地</th><td>〒332-0004 埼玉県川口市領家1-17-2</td></tr>
     <tr><th>従業員</th><td>20名</td></tr>
     <tr><th>事業内容</th><td>高圧ガス・医療ガスの販売／溶接材料・関連資材の販売／溶接機・切断機・FA機器・工具・安全用品の販売</td></tr>
     <tr><th>電話</th><td>048-224-2151（本社）</td></tr>
@@ -312,8 +305,6 @@ document.querySelectorAll('[data-hover]').forEach(el => {
   el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
 });
 
-gsap.from('#intro h1 .line em', { yPercent: 110, duration: 1, ease: 'power4.out', delay: 0.15 });
-gsap.from('#intro .eyebrow', { opacity: 0, y: 16, duration: 0.8, delay: 0.4 });
 gsap.utils.toArray('#message > div, #message .portrait, #profile table, .office, .year').forEach(el => {
   gsap.from(el, {
     opacity: 0, y: 40, duration: 0.9, ease: 'power3.out',

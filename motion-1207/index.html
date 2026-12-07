@@ -64,6 +64,7 @@
 
   /* ---------- loader ---------- */
   #loader{position:fixed;inset:0;z-index:100;background:var(--bone);display:flex;align-items:center;justify-content:center}
+  .skip-intro #loader{display:none}
   #loader .mark{font-family:var(--display);font-weight:900;letter-spacing:-.01em;font-size:clamp(26px,3.6vw,50px);line-height:1;will-change:transform}
   #loader .count{position:absolute;left:4vw;bottom:5vh;font-family:var(--mono);font-size:12px;letter-spacing:.15em}
   #loader .tag{position:absolute;right:4vw;bottom:5vh;font-family:var(--mono);font-size:12px;letter-spacing:.2em}
@@ -91,6 +92,7 @@
   .topbar .logo i{font-style:normal;color:var(--orange)}
   .topbar nav{display:flex;gap:30px;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.18em}
   .topbar nav a{color:var(--ink);text-decoration:none}
+  .topbar nav a.cta{color:#fff}
   #hero .hero-lines{padding-bottom:7vh;display:flex;justify-content:space-between;align-items:flex-end}
   #hero h1{font-weight:700;font-size:clamp(17px,2.1vw,29px);line-height:1.8;letter-spacing:.02em}
   #hero h1 .line{display:block;overflow:hidden;white-space:nowrap}
@@ -112,7 +114,7 @@
   /* ---------- about (数字) ---------- */
   #formula{background:var(--bone);z-index:5;padding:16vh 4vw 14vh}
   #formula .head{display:grid;grid-template-columns:1fr 2fr;gap:4vw;margin-bottom:10vh}
-  #formula h2{font-family:var(--jp);font-weight:900;font-size:clamp(34px,5vw,80px);line-height:1.25;letter-spacing:.02em}
+  #formula h2{font-family:var(--jp);font-weight:900;font-size:clamp(27px,5vw,80px);line-height:1.25;letter-spacing:.02em}
   #formula h2 .rev{display:block;overflow:hidden}
   #formula h2 .rev i{display:inline-block;font-style:normal;will-change:transform}
   #formula h2 .rev i b{color:var(--green);font-weight:inherit}
@@ -310,7 +312,8 @@
 <div id="bg-word" aria-hidden="true"><span>NIKKO</span></div>
 <canvas id="webgl"></canvas>
 
-<!-- loader -->
+<!-- loader（#contact などハッシュ付きで来た時は出さない） -->
+<script>if (location.hash.length > 1) document.documentElement.classList.add('skip-intro');</script>
 <div id="loader">
   <div class="mark">NIKKO YOZAI</div>
   <div class="count">00</div>
@@ -381,10 +384,11 @@
     <div class="eyebrow">01 — 日光溶材について</div>
     <div>
       <h2>
-        <span class="rev"><i>川口で、55年。</i></span>
-        <span class="rev"><i><b>現場のそば</b>にいる商社です。</i></span>
+        <span class="rev"><i>1971年創業。</i></span>
+        <span class="rev"><i><b>高圧ガスと溶接材料</b>の</i></span>
+        <span class="rev"><i>専門商社です。</i></span>
       </h2>
-      <p class="lede" style="margin-top:5vh">ガスも溶材も、使われ方を知らないと正しく選べません。だから私たちは、価格の前にまず現場の話を聞きます。御用聞きと呼ばれても構わない——それがいちばん確実だからです。</p>
+      <p class="lede" style="margin-top:5vh">私たちは、お客様一人ひとりのご希望に沿って、最適な商品を提供します。</p>
     </div>
   </div>
   <figure class="realphoto">
@@ -397,7 +401,7 @@
     <div class="ing"><span class="no">C—</span><span class="name">溶接材料</span><span class="role">溶接棒・ワイヤ・関連資材</span><span class="dose">常備</span><span class="bar" style="--w:.75"></span></div>
     <div class="ing"><span class="no">D—</span><span class="name">機器・工具</span><span class="role">FA機器・切断・安全用品</span><span class="dose">取寄含</span><span class="bar" style="--w:.5"></span></div>
   </div>
-  <div class="total"><span>創業からの年数</span><b><u><span data-count="55">0</span></u>年</b><span>昭和46年 — 現在</span></div>
+  <div class="total"><span>創業</span><b><u>1971</u>年</b><span>昭和46年8月</span></div>
 </section>
 
 <!-- lineup: horizontal -->
@@ -457,15 +461,15 @@
     <h3>まずは、現場の話を<br>聞かせてください。</h3>
     <p>お見積もりの前に、使われ方・数量・頻度をうかがいます。急ぎの供給、銘柄の切替、容器の相談——どこからでも。</p>
     <a class="cta magnet" href="#" data-hover style="font-size:15px;padding:16px 40px">お問い合わせフォーム（準備中）</a>
-    <a class="tel" href="#" data-hover>048-◯◯◯-◯◯◯◯<small>本社（受付時間 ◯:◯◯—◯:◯◯）</small></a>
+    <a class="tel" href="tel:0482242151" data-hover>048-224-2151<small>本社</small></a>
   </div>
   <div class="cols">
     <div>
       <h3>会社情報</h3>
       <ul>
         <li>株式会社日光溶材</li>
-        <li>埼玉県川口市</li>
-        <li>創業 昭和46年（1971）／従業員20名</li>
+        <li>〒332-0004 埼玉県川口市領家1-17-2</li>
+        <li>1971年（昭和46年）創業</li>
       </ul>
     </div>
     <div>
@@ -739,6 +743,8 @@ addEventListener('mousemove', e => {
 });
 const clock = new THREE.Clock();
 let canvasLive = true;
+const heroFade = { v: 1 };   // ヒーロー終端でのフェード量（1=表示）。導入演出の後だけ canvas に反映
+let fadeShown = -1;
 const minis = [];        // パネル内ミニ3D（実体は後段で構築）
 let minisLive = false;
 function render() {
@@ -755,6 +761,7 @@ function render() {
   camera.position.x += ((px2 * 0.5) - camera.position.x) * 0.05;
   camera.position.y += ((-py2 * 0.35) - camera.position.y) * 0.05;
   camera.lookAt(0, 0, 0);
+  if (introDone && heroFade.v !== fadeShown) { fadeShown = heroFade.v; canvas.style.opacity = fadeShown; }
   if (canvasLive) renderer.render(scene, camera);
   if (minisLive) minis.forEach(m => {
     if (!reduced) m.b.rotation.y = t * 0.55 + m.phase;
@@ -826,7 +833,31 @@ const fontsReady = (document.fonts && document.fonts.load)
       new Promise(r => setTimeout(r, 3000))
     ]).catch(() => {})
   : Promise.resolve();
-fontsReady.then(() => { paintLabels(); setTimeout(intro, 120); });
+function skipIntro() {
+  loader.style.display = 'none';
+  gsap.set(heroLines, { yPercent: 0 });
+  gsap.set('.topbar', { opacity: 1, y: 0 });
+  gsap.set('#scroll-cue', { opacity: 0.65 });
+  gsap.set(canvas, { opacity: 1 });
+  gsap.set([scrollGroup.scale, sideGroup.scale], { x: baseScale, y: baseScale, z: baseScale });
+  introDone = true;
+  lenis.start();
+  /* 着地は 1 回だけ。この後に作られる pin（ヒーロー・取扱い）と画像の読み込みで高さが決まってから */
+  const land = () => {
+    ScrollTrigger.refresh();
+    lenis.resize();   // Lenis は古いページ高さで行き先を頭打ちにするので、測り直してから飛ぶ
+    requestAnimationFrame(() => lenis.scrollTo(deepLink.getBoundingClientRect().top + scrollY, { immediate: true, force: true }));
+  };
+  if (document.readyState === 'complete') requestAnimationFrame(land);
+  else addEventListener('load', () => requestAnimationFrame(land), { once: true });
+}
+let deepLink = null;
+try { deepLink = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; } catch (e) {}
+if (deepLink) { skipIntro(); fontsReady.then(paintLabels); }
+else {
+  document.documentElement.classList.remove('skip-intro');   // 行き先の無い # ならふつうに導入演出を出す
+  fontsReady.then(() => { paintLabels(); setTimeout(intro, 120); });
+}
 
 /* ================= hero scroll: ボンベズーム ================= */
 const heroTl = gsap.timeline({
@@ -850,7 +881,7 @@ heroTl
   .to('#bg-word span', { opacity: 0, scale: 1.2, duration: 0.4 }, 0.15)
   .to('#bg-fill', { backgroundColor: '#E4E8EC', duration: 0.45 }, 0.3)
   .to('#hero .meta', { opacity: 0, duration: 0.15 }, 0.5)
-  .to(canvas, { opacity: 0, duration: 0.1 }, 0.9);
+  .to(heroFade, { v: 0, duration: 0.1 }, 0.9);   // 描画面の透明度は render() が heroFade から書く（上へ戻った時に必ず 1 へ戻すため）
 
 /* ================= 見出し・行リビール ================= */
 gsap.utils.toArray('#formula h2 .rev i').forEach((el, i) => {
@@ -915,10 +946,8 @@ panels.forEach(p => {
     scrollTrigger: { trigger: p, containerAnimation: trackTween, start: 'left 60%' }
   });
 });
-ScrollTrigger.create({
-  trigger: '#flavors', start: 'top bottom', end: 'bottom top',
-  onToggle: s => { minisLive = s.isActive; }
-});
+new IntersectionObserver(es => { minisLive = es[0].isIntersecting; })
+  .observe(document.getElementById('flavors'));
 
 /* ================= 理念: 行リビール＋パララックス ================= */
 gsap.utils.toArray('#rinen .line em').forEach((el, i) => {
