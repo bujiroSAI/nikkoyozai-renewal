@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>取扱メーカー — 日光溶材 motion study</title>
+<!-- web_gen_lab 実験ページ3: 会社案内（社長メッセージ200字=サンプル文面・写真プレースホルダー・会社概要表・沿革） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Outfit:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF8;
+    --ink:#121417;
+    --acc:#2456E6;
+    --hair:#D9DDE2;
+    --soft:#EFF2F1;
+    --display:"Outfit","Zen Kaku Gothic New",sans-serif;
+    --jp:"Zen Kaku Gothic New",sans-serif;
+    --mono:"IBM Plex Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
+  html,body{background:var(--paper);color:var(--ink)}
+  body{font-family:var(--jp);overflow-x:hidden;cursor:none}
+  a,button{cursor:none}
+  ::selection{background:var(--acc);color:#fff}
+  #grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.4;mix-blend-mode:multiply}
+
+  #cursor{
+    position:fixed;top:0;left:0;z-index:200;pointer-events:none;
+    width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;
+    border:1.5px solid #fff;mix-blend-mode:difference;
+    transition:width .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1),margin .35s cubic-bezier(.22,1,.36,1);
+  }
+  #cursor.big{width:140px;height:140px;margin:-70px 0 0 -70px}
+  #cursor-dot{position:fixed;top:0;left:0;z-index:200;pointer-events:none;
+    width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#fff;mix-blend-mode:difference}
+  @media (hover:none){#cursor,#cursor-dot{display:none} body,a,button{cursor:auto}}
+
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;
+  }
+  .topbar .logo{font-family:var(--jp);font-weight:900;font-size:19px;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+  .topbar .logo i{font-style:normal;color:var(--acc)}
+  .topbar nav{display:flex;gap:26px;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.18em}
+  .topbar nav a{color:var(--ink);text-decoration:none}
+  .topbar .cta{background:var(--acc);color:#fff;font-weight:700;font-size:12px;letter-spacing:.12em;padding:10px 22px;border-radius:999px;text-decoration:none}
+
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.25em;display:flex;align-items:center;gap:14px;
+  }
+  .eyebrow::after{content:"";height:1px;flex:0 0 64px;background:currentColor;opacity:.5}
+
+  #intro{min-height:62svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4vw 8vh}
+  #intro h1{font-weight:900;font-size:clamp(34px,5.4vw,80px);line-height:1.35;letter-spacing:.02em;margin-top:3vh}
+  #intro h1 .line{display:block;overflow:hidden}
+  #intro h1 .line em{display:inline-block;font-style:normal;will-change:transform}
+  #intro h1 b{color:var(--acc);font-weight:inherit}
+
+  /* 社長メッセージ */
+  #message{padding:10vh 4vw;display:grid;grid-template-columns:1fr 1.4fr;gap:5vw;align-items:start}
+  .portrait{
+    aspect-ratio:4/5;border-radius:18px;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#E7EAEE,#C9CFD8);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 24px 60px rgba(10,15,25,.15);
+  }
+  .portrait span{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:#8A929E}
+  #message h2{font-weight:900;font-size:clamp(24px,3vw,44px);letter-spacing:.04em;line-height:1.6}
+  #message .msg{margin-top:0;font-size:15px;line-height:2.4;max-width:52ch}
+  #message .sign{margin-top:4vh;display:flex;align-items:baseline;gap:1.5em}
+  #message .sign small{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:.6}
+  #message .sign b{font-weight:900;font-size:20px;letter-spacing:.1em}
+
+  /* 会社概要 */
+  #profile{padding:8vh 4vw 6vh}
+  #profile .head{margin-bottom:6vh}
+  table{width:100%;border-collapse:collapse;max-width:880px}
+  th,td{border-bottom:1px solid var(--hair);padding:22px 8px;text-align:left;font-size:14.5px;line-height:1.9;vertical-align:top}
+  th{font-family:var(--mono);font-size:12px;letter-spacing:.2em;font-weight:500;width:200px;opacity:.6}
+  tr:first-child th,tr:first-child td{border-top:1px solid var(--ink)}
+  tr:last-child th,tr:last-child td{border-bottom:1px solid var(--ink)}
+
+  /* 事業所 */
+  #offices{padding:8vh 4vw 4vh}
+  .office-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5vw;max-width:880px}
+  .office{border:1px solid var(--hair);border-radius:16px;padding:30px 32px;background:#fff}
+  .office h3{font-weight:900;font-size:clamp(18px,1.8vw,24px);letter-spacing:.06em}
+  .office p{margin-top:14px;font-size:14.5px;line-height:2}
+  .office .tel{font-family:var(--mono);font-size:13px;letter-spacing:.08em;margin-top:10px;color:var(--acc)}
+  .office-note{margin-top:3vh;font-size:12.5px;line-height:2;opacity:.65;max-width:60ch}
+
+  /* 沿革 */
+  #story{padding:8vh 4vw 14vh}
+  #story .head{margin-bottom:6vh;display:flex;justify-content:space-between;align-items:flex-end}
+  #story h2{font-weight:900;font-size:clamp(28px,4vw,56px);letter-spacing:.03em}
+  .year{
+    display:grid;grid-template-columns:220px 1fr;gap:3vw;align-items:baseline;
+    padding:34px 0;border-top:1px solid var(--ink);
+  }
+  .year:last-child{border-bottom:1px solid var(--ink)}
+  .year .y{font-family:var(--display);font-weight:900;font-size:clamp(24px,3vw,46px);letter-spacing:.01em}
+  .year .y small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.2em;margin-top:6px;opacity:.6}
+  .year p{font-size:14.5px;line-height:2.1;max-width:56ch}
+
+  footer{
+    position:relative;background:var(--acc);color:#fff;
+    border-radius:50% 50% 0 0 / 6vw 6vw 0 0;
+    min-height:52svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    padding:10vw 6vw 7vh;gap:3vh;
+  }
+  footer h2{font-weight:900;font-size:clamp(24px,3.4vw,48px);letter-spacing:.05em;line-height:1.6}
+  footer .btn{
+    display:inline-block;background:#fff;color:var(--acc);text-decoration:none;
+    font-weight:700;font-size:14px;letter-spacing:.14em;padding:15px 38px;border-radius:999px;will-change:transform;
+  }
+  footer .back{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:#fff;opacity:.75;text-decoration:none}
+  footer .fine{margin-top:4vh;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;opacity:.6}
+
+  @media (max-width:820px){
+    #message{grid-template-columns:1fr;gap:5vh}
+    .portrait{max-width:320px}
+    .year{grid-template-columns:1fr}
+    .office-grid{grid-template-columns:1fr}
+    th{width:130px}
+    .topbar nav a:not(.cta){display:none}
+  }
+
+  /* ---------- makers ---------- */
+  #intro .lede{margin-top:4vh;font-size:clamp(14px,1.2vw,17px);line-height:2.1;max-width:46ch}
+  .draft{margin-top:2.4vh;font-family:var(--mono);font-size:11px;letter-spacing:.1em;opacity:.55}
+  #feature{padding:8vh 4vw 6vh}
+  #feature .head,#list .head{margin-bottom:4vh}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:2.5vw}
+  .fcard{display:block;position:relative;text-decoration:none;color:#fff;background:var(--ink);border-radius:18px;padding:38px 36px 34px;min-height:250px}
+  .fcard .tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px}
+  .fcard h3{margin-top:22px;font-weight:900;font-size:clamp(24px,3vw,44px);letter-spacing:.03em;line-height:1.3}
+  .fcard h3 small{display:block;font-size:12px;font-weight:500;letter-spacing:.2em;opacity:.6;margin-top:6px}
+  .fcard p{margin-top:16px;font-size:14px;line-height:2;opacity:.85;max-width:38ch}
+  .fcard .go{display:inline-block;margin-top:22px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:3px}
+  #list{padding:4vh 4vw 14vh}
+  #list .head{margin-top:7vh}
+  .mklist{border-top:1px solid var(--ink)}
+  .mk{display:grid;grid-template-columns:1.5fr 1fr auto;gap:2vw;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--hair);text-decoration:none;color:var(--ink)}
+  .mk .n{font-weight:700;font-size:clamp(16px,1.5vw,21px);letter-spacing:.03em}
+  .mk .n small{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.1em;opacity:.6;margin-top:6px}
+  .mk .c{font-size:13px;opacity:.7}
+  .mk .go{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--acc);white-space:nowrap}
+  @media (max-width:820px){
+    .fgrid{grid-template-columns:1fr;gap:16px}
+    .fcard{padding:30px 26px;min-height:0}
+    .mk{grid-template-columns:1fr auto;gap:4px 12px}
+    .mk .c{grid-column:1;grid-row:2}
+    .mk .go{grid-column:2;grid-row:1}
+  }
+  /* ---------- モバイルメニュー（PCのナビが760px以下で消えるため） ---------- */
+  /* ページごとにトークン名が違う（index=--bone/--orange, 下層=--paper/--acc）ため
+     すべて fallback 付きで書く */
+  .menu-btn{
+    display:none;background:none;border:0;padding:6px 0;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--ink);cursor:pointer;
+  }
+  .menu-btn i{display:block;width:22px;height:9px;position:relative;font-style:normal}
+  .menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor}
+  .menu-btn i::before{top:0}
+  .menu-btn i::after{bottom:0}
+  #mmenu{
+    position:fixed;inset:0;z-index:220;color:var(--ink);
+    background:var(--bone,#FAFAF8);background:var(--paper,var(--bone,#FAFAF8));
+    display:flex;flex-direction:column;justify-content:center;padding:0 8vw;
+    opacity:0;visibility:hidden;transform:translateY(-10px);
+    transition:opacity .3s ease,transform .3s ease,visibility .3s;
+  }
+  #mmenu.open{opacity:1;visibility:visible;transform:none}
+  #mmenu .close{
+    position:absolute;top:24px;right:4vw;background:none;border:0;cursor:pointer;
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--ink);
+  }
+  #mmenu .brand{
+    position:absolute;top:20px;left:4vw;font-family:var(--jp);font-weight:900;font-size:21px;letter-spacing:.08em;
+  }
+  #mmenu .brand i{font-style:normal;color:#2456E6;color:var(--acc,var(--orange,#2456E6))}
+  #mmenu a.item{
+    display:flex;align-items:baseline;gap:16px;padding:20px 0;text-decoration:none;color:inherit;
+    border-bottom:1px solid rgba(18,20,23,.14);
+    font-family:var(--jp);font-weight:900;font-size:clamp(25px,7.6vw,33px);letter-spacing:.05em;
+  }
+  #mmenu a.item span{
+    font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.2em;
+    color:#2456E6;color:var(--acc,var(--orange,#2456E6));
+  }
+  #mmenu a.item[aria-current]{opacity:.4}
+  #mmenu .foot{margin-top:7vh;text-align:center}
+  #mmenu .foot .cta{
+    display:inline-block;text-decoration:none;color:#fff;font-weight:700;
+    background:#2456E6;background:var(--acc,var(--orange,#2456E6));
+    font-size:14px;letter-spacing:.14em;padding:15px 34px;border-radius:999px;
+  }
+  #mmenu .foot p{margin-top:26px;font-family:var(--mono);font-size:10px;letter-spacing:.25em;opacity:.5}
+  @media (max-width:760px){ .menu-btn{display:inline-flex} }
+  @media (min-width:761px){ #mmenu{display:none} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="index.html" data-hover>日光<i>溶材</i></a>
+  <nav>
+    <a href="index.html#flavors" data-hover>取扱い</a>
+    <a href="products.html" data-hover>製品</a>
+    <a href="makers.html" data-hover>メーカー</a>
+    <a href="company.html" data-hover>会社案内</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mmenu"><i></i>MENU</button>
+    <a href="index.html#contact" class="cta" data-hover>相談する</a>
+  </nav>
+</header>
+
+<!-- モバイルメニュー -->
+<div id="mmenu">
+  <button class="close" type="button">CLOSE</button>
+  <div class="brand">日光<i>溶材</i></div>
+  <nav>
+    <a class="item" href="index.html#flavors"><span>01</span>取扱い</a>
+    <a class="item" href="products.html"><span>02</span>取扱ガス</a>
+    <a class="item" href="makers.html" aria-current="page"><span>03</span>取扱メーカー</a>
+    <a class="item" href="company.html"><span>04</span>会社案内・沿革</a>
+  </nav>
+  <div class="foot">
+    <a class="cta" href="index.html#contact">相談する</a>
+    <p>NIKKO YOZAI CO., LTD. — SINCE 1971</p>
+  </div>
+</div>
+
+<section id="intro">
+  <div class="eyebrow">取扱メーカー — MAKERS</div>
+  <h1>
+    <span class="line"><em>取扱<b>メーカー</b>。</em></span>
+  </h1>
+  <p class="lede">溶接機・溶接材料・高圧ガス・工具の各メーカー品を取り扱っています。製品の仕様は、各社の公式サイトでご確認いただけます。</p>
+  <p class="draft">※ 掲載メーカーは確認中（旧サイトの事業案内・関連リンクをもとにした案）</p>
+</section>
+
+<section id="feature">
+  <div class="head">
+    <div class="eyebrow">01 — 溶接機・溶接ロボット</div>
+  </div>
+  <div class="fgrid">
+    <a class="fcard" href="https://connect.panasonic.com/jp-ja/products-services_welding" target="_blank" rel="noopener" data-hover>
+      <span class="tag">特約代理店</span>
+      <h3>パナソニック コネクト<small>株式会社</small></h3>
+      <p>溶接機・溶接ロボット。1972年より特約代理店（当時 松下溶接システム株式会社）。</p>
+      <span class="go">公式サイト（溶接機・溶接ロボット） ↗</span>
+    </a>
+    <a class="fcard" href="https://www.daihen.co.jp/products/welder/" target="_blank" rel="noopener" data-hover>
+      <span class="tag">取扱メーカー</span>
+      <h3>ダイヘン<small>株式会社</small></h3>
+      <p>溶接機・溶接ロボット。</p>
+      <span class="go">公式サイト（溶接機） ↗</span>
+    </a>
+  </div>
+  <p class="draft">※ 補助金に関する表記は確認中（申請先からの指摘内容を受けて確定）</p>
+</section>
+
+<section id="list">
+  <div class="head">
+    <div class="eyebrow">02 — 溶接材料</div>
+  </div>
+  <div class="mklist">
+    <a class="mk" href="https://www.kobelco.co.jp/products/welding/" target="_blank" rel="noopener" data-hover><span class="n">株式会社神戸製鋼所<small>1972年 特約代理店／1993年 地区代理店</small></span><span class="c">溶接材料</span><span class="go">公式サイト ↗</span></a>
+    <a class="mk" href="https://www.weld.nipponsteel.com/" target="_blank" rel="noopener" data-hover><span class="n">日鉄溶接工業株式会社</span><span class="c">溶接材料</span><span class="go">公式サイト ↗</span></a>
+    <a class="mk" href="https://www.nihonwel.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">日本ウェルディング・ロッド株式会社</span><span class="c">溶接材料</span><span class="go">公式サイト ↗</span></a>
+  </div>
+  <div class="head">
+    <div class="eyebrow">03 — 高圧ガス・ガス機器</div>
+  </div>
+  <div class="mklist">
+    <a class="mk" href="https://koike-japan.com/" target="_blank" rel="noopener" data-hover><span class="n">小池酸素工業株式会社</span><span class="c">高圧ガス・溶断機器</span><span class="go">公式サイト ↗</span></a>
+    <a class="mk" href="https://www.koike-medical.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">株式会社小池メディカル</span><span class="c">医療用ガス・医療機器</span><span class="go">公式サイト ↗</span></a>
+    <a class="mk" href="https://www.kck.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">小池化学株式会社</span><span class="c">高圧ガス</span><span class="go">公式サイト ↗</span></a>
+    <a class="mk" href="https://www.koatsugas.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">高圧ガス工業株式会社</span><span class="c">高圧ガス</span><span class="go">公式サイト ↗</span></a>
+    <a class="mk" href="https://www.jomo.n-eco.jp.nipponsanso.com/" target="_blank" rel="noopener" data-hover><span class="n">上毛天然瓦斯工業株式会社</span><span class="c">高圧ガス</span><span class="go">公式サイト ↗</span></a>
+    <a class="mk" href="https://www.chiyoda-seiki.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">千代田精機株式会社</span><span class="c">圧力調整器・ガス機器</span><span class="go">公式サイト ↗</span></a>
+  </div>
+  <div class="head">
+    <div class="eyebrow">04 — 工具・機器・資材</div>
+  </div>
+  <div class="mklist">
+    <a class="mk" href="https://www.makita.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">株式会社マキタ</span><span class="c">電動工具</span><span class="go">公式サイト ↗</span></a>
+    <a class="mk" href="https://www.hikoki-powertools.jp/" target="_blank" rel="noopener" data-hover><span class="n">工機ホールディングス株式会社</span><span class="c">電動工具（HiKOKI）</span><span class="go">公式サイト ↗</span></a>
+    <a class="mk" href="https://www.daikin.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">ダイキン工業株式会社</span><span class="c">空調機器・冷媒</span><span class="go">公式サイト ↗</span></a>
+    <a class="mk" href="https://www.trusco.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">トラスコ中山株式会社</span><span class="c">工具・作業用品</span><span class="go">公式サイト ↗</span></a>
+    <a class="mk" href="https://mac-exe.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">マツモト産業株式会社</span><span class="c">溶接・産業機器</span><span class="go">公式サイト ↗</span></a>
+    <a class="mk" href="https://www.newregiston.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">ニューレジストン株式会社</span><span class="c">研削・切断砥石</span><span class="go">公式サイト ↗</span></a>
+    <a class="mk" href="https://www.daia-net.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">株式会社ダイア</span><span class="c">圧接・鉄筋加工機器</span><span class="go">公式サイト ↗</span></a>
+  </div>
+</section>
+<footer>
+  <h2>まずは、現場の話を<br>聞かせてください。</h2>
+  <a class="btn magnet" href="index.html#contact" data-hover>相談する</a>
+  <a class="back" href="index.html" data-hover>← トップへ戻る</a>
+  <div class="fine">© 株式会社日光溶材 — motion study（web_gen_lab 実験・一部サンプル文面）</div>
+</footer>
+
+<svg id="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.04"/></feComponentTransfer></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.75 });  // 流れすぎ対策: 減速
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+
+const cursor = document.getElementById('cursor');
+const dot = document.getElementById('cursor-dot');
+let mx = innerWidth/2, my = innerHeight/2, cx = mx, cy = my;
+addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY;
+  dot.style.transform = `translate(${mx}px,${my}px)`; });
+gsap.ticker.add(() => {
+  cx += (mx - cx) * 0.14; cy += (my - cy) * 0.14;
+  cursor.style.transform = `translate(${cx}px,${cy}px)`;
+});
+document.querySelectorAll('[data-hover]').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+});
+
+gsap.from('#intro h1 .line em', { yPercent: 110, duration: 1, ease: 'power4.out', delay: 0.15 });
+gsap.from('#intro .eyebrow', { opacity: 0, y: 16, duration: 0.8, delay: 0.4 });
+gsap.from('#intro .lede, #intro .draft', { opacity: 0, y: 16, duration: 0.8, delay: 0.5 });
+gsap.utils.toArray('.fcard, .mklist, #feature .draft').forEach(el => {
+  gsap.from(el, {
+    opacity: 0, y: 40, duration: 0.9, ease: 'power3.out',
+    scrollTrigger: { trigger: el, start: 'top 85%' }
+  });
+});
+
+if (!reduced) {
+  document.querySelectorAll('.magnet').forEach(b => {
+    b.addEventListener('mousemove', e => {
+      const r = b.getBoundingClientRect();
+      gsap.to(b, { x: (e.clientX - r.left - r.width/2) * 0.3, y: (e.clientY - r.top - r.height/2) * 0.3, duration: 0.3 });
+    });
+    b.addEventListener('mouseleave', () => gsap.to(b, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1,0.4)' }));
+  });
+}
+</script>
+
+<script>
+/* モバイルメニュー（外部依存なし——CDNが落ちても開閉する） */
+(function () {
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('mmenu');
+  if (!btn || !menu) return;
+  function set(open) {
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () { set(true); });
+  menu.querySelector('.close').addEventListener('click', function () { set(false); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', function () { if (innerWidth > 760) set(false); });
+})();
+</script>
+</body>
+</html>

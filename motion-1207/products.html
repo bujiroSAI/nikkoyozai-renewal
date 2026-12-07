@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>取扱ガス — 日光溶材 motion study</title>
+<!-- web_gen_lab 実験ページ2 v2（C案: 左=半円ホイール／右=写真パネル縦スライド）
+     写真は過去生成のサンプル画像（site_ppref/img 由来）。ユースケース文面はクライアント原稿R1由来 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Outfit:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF8;
+    --ink:#121417;
+    --acc:#2456E6;
+    --hair:#D9DDE2;
+    --soft:#EFF2F1;
+    --display:"Outfit","Zen Kaku Gothic New",sans-serif;
+    --jp:"Zen Kaku Gothic New",sans-serif;
+    --mono:"IBM Plex Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
+  html,body{background:var(--paper);color:var(--ink)}
+  body{font-family:var(--jp);overflow-x:hidden;cursor:none}
+  a,button{cursor:none}
+  ::selection{background:var(--acc);color:#fff}
+  #grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.4;mix-blend-mode:multiply}
+
+  /* cursor */
+  #cursor{
+    position:fixed;top:0;left:0;z-index:200;pointer-events:none;
+    width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;
+    border:1.5px solid #fff;mix-blend-mode:difference;
+    transition:width .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1),margin .35s cubic-bezier(.22,1,.36,1);
+  }
+  #cursor.big{width:140px;height:140px;margin:-70px 0 0 -70px}
+  #cursor-dot{position:fixed;top:0;left:0;z-index:200;pointer-events:none;
+    width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#fff;mix-blend-mode:difference}
+  @media (hover:none){#cursor,#cursor-dot{display:none} body,a,button{cursor:auto}}
+
+  /* header + intro */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;
+  }
+  .topbar .logo{font-family:var(--jp);font-weight:900;font-size:19px;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+  .topbar .logo i{font-style:normal;color:var(--acc)}
+  .topbar nav{display:flex;gap:26px;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.18em}
+  .topbar nav a{color:var(--ink);text-decoration:none}
+  .topbar .cta{background:var(--acc);color:#fff;font-weight:700;font-size:12px;letter-spacing:.12em;padding:10px 22px;border-radius:999px;text-decoration:none}
+
+  #real{padding:0 4vw 12vh}
+  .realphoto{margin:0;max-width:980px}
+  .realphoto img{display:block;width:100%;height:auto;aspect-ratio:1500/1255;object-fit:cover;border-radius:14px;background:#EFF1F0}
+  .realphoto figcaption{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;opacity:.6}
+  #intro{min-height:78svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4vw 12vh;position:relative}
+  #intro .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.25em;display:flex;align-items:center;gap:14px;margin-bottom:3vh;
+  }
+  #intro .eyebrow::after{content:"";height:1px;flex:0 0 64px;background:currentColor;opacity:.5}
+  #intro h1{font-weight:900;font-size:clamp(34px,5.6vw,86px);line-height:1.35;letter-spacing:.02em}
+  #intro h1 .line{display:block;overflow:hidden}
+  #intro h1 .line em{display:inline-block;font-style:normal;will-change:transform}
+  #intro h1 b{color:var(--acc);font-weight:inherit}
+  #intro p.lede{margin-top:3vh;font-size:14.5px;line-height:2.1;max-width:46ch}
+  #intro .cue{position:absolute;right:4vw;bottom:6vh;font-family:var(--mono);font-size:10px;letter-spacing:.35em;opacity:.6}
+
+  /* ---------- stacking cards (曲面シート) ---------- */
+  #stack{position:relative}
+  .gwrap{height:460vh;margin-bottom:-100vh;position:relative}  /* 360→460: 回し終え後の「一呼吸」100vh */
+  .gwrap.simple{height:200vh}
+  .gwrap:last-child{margin-bottom:0}
+  .gcard{
+    position:sticky;top:0;height:100svh;overflow:hidden;
+    border-radius:50% 50% 0 0 / 7vw 7vw 0 0;
+    box-shadow:0 -28px 70px rgba(10,15,25,.20);
+  }
+  .c-o2 {background:#FFFFFF;color:var(--ink)}
+  .c-ar {background:var(--soft);color:var(--ink)}
+  .c-co2{background:#E7EDF6;color:var(--ink)}
+  .c-h2 {background:var(--ink);color:var(--paper)}
+  .c-tools{background:#FFFFFF;color:var(--ink)}
+
+  /* 右: 半円ホイール（写真に重ねる） */
+  .pwrap{position:relative}
+  .hwheel{
+    position:absolute;right:0;top:50%;transform:translate(50%,-50%);
+    width:min(40vw,560px);aspect-ratio:1;z-index:5;pointer-events:none;
+  }
+  .hwheel .ring{position:absolute;inset:0;border:1px solid rgba(255,255,255,.55);border-radius:50%;
+    filter:drop-shadow(0 2px 10px rgba(10,15,25,.25))}
+  .hwheel .ring::after{ /* 9時方向=現役位置の印 */
+    content:"";position:absolute;left:-4px;top:50%;width:7px;height:7px;margin-top:-3.5px;
+    border-radius:50%;background:var(--acc);
+  }
+  .chip{
+    position:absolute;left:50%;top:50%;z-index:2;
+    white-space:nowrap;padding:9px 18px;border-radius:999px;border:1px solid var(--hair);
+    font-weight:700;font-size:clamp(11px,.95vw,14px);letter-spacing:.08em;background:var(--paper);
+    will-change:transform,opacity;color:var(--ink);
+    box-shadow:0 4px 18px rgba(10,15,25,.18);
+  }
+  .c-h2 .chip{background:#1D2126;color:var(--paper);border-color:rgba(250,250,248,.25)}
+  .chip.on{border-color:var(--acc);color:var(--acc)}
+  .c-h2 .chip.on{border-color:#7FA0FF;color:#7FA0FF}
+
+  /* 中央: メタ */
+  .ginner{
+    height:100svh;display:grid;grid-template-columns:0.85fr 1.3fr;gap:4vw;align-items:center;
+    padding:8vw 6vw 4vw;
+  }
+  .gmeta .sym{font-family:var(--display);font-weight:900;font-size:clamp(52px,6.5vw,104px);line-height:1;letter-spacing:-.02em}
+  .gmeta .sym s{text-decoration:none;color:var(--acc)}
+  .c-h2 .gmeta .sym s{color:#7FA0FF}
+  .gmeta .gname{margin-top:12px;font-weight:900;font-size:clamp(20px,2.2vw,30px);letter-spacing:.06em}
+  .gmeta .gname small{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.3em;margin-top:8px;opacity:.6}
+  .gmeta .gdesc{margin-top:2.6vh;font-size:13.5px;line-height:2.05;max-width:34ch}
+  .gmeta .gstep{margin-top:3.4vh;font-family:var(--mono);font-size:13px;letter-spacing:.2em}
+  .gmeta .gstep .cur{font-size:26px;color:var(--acc)}
+  .c-h2 .gmeta .gstep .cur{color:#7FA0FF}
+  .gmeta .gstep small{opacity:.55;font-size:11px;letter-spacing:.25em;margin-left:1em}
+
+  /* 右: 写真パネル（縦スライド） */
+  .pstack{
+    position:relative;height:min(68svh,640px);border-radius:22px;overflow:hidden;
+    box-shadow:0 30px 70px rgba(10,15,25,.28);
+  }
+  .ph{position:absolute;inset:0;will-change:transform}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph::after{content:"";position:absolute;inset:0;background:var(--tint,transparent);mix-blend-mode:color;opacity:var(--tintop,0)}
+  .ph .cap{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 26px 20px;
+    background:linear-gradient(transparent,rgba(8,10,14,.62));color:#fff;
+  }
+  .ph .cap b{display:block;font-family:var(--jp);font-weight:900;font-size:clamp(20px,2.1vw,31px);letter-spacing:.06em}
+  .ph .cap i{font-style:normal;display:block;margin-top:8px;font-size:clamp(13px,1.05vw,16px);line-height:1.95;opacity:.94}
+  .ph .cap small{position:absolute;top:-26px;right:14px;font-family:var(--mono);font-size:9px;letter-spacing:.3em;opacity:.75;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+
+  /* その他の取扱い（シンプルカード） */
+  .tools-inner{height:100svh;display:flex;flex-direction:column;justify-content:center;padding:9vw 6vw 4vw}
+  .tools-inner .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.25em;display:flex;align-items:center;gap:14px}
+  .tools-inner .eyebrow::after{content:"";height:1px;flex:0 0 64px;background:currentColor;opacity:.5}
+  .tools-inner h2{margin-top:3vh;font-weight:900;font-size:clamp(28px,3.8vw,58px);letter-spacing:.03em}
+  .tools-grid{margin-top:7vh;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5vw}
+  .tool{border-top:1px solid var(--ink);padding-top:24px}
+  .tool .tno{font-family:var(--mono);font-size:11px;letter-spacing:.25em;opacity:.5}
+  .tool h3{margin-top:12px;font-weight:900;font-size:clamp(18px,1.8vw,26px);letter-spacing:.05em}
+  .tool p{margin-top:12px;font-size:13.5px;line-height:2}
+  .timg{margin-top:20px;border-radius:14px;overflow:hidden;aspect-ratio:16/10;position:relative;box-shadow:0 14px 34px rgba(10,15,25,.16)}
+  .timg img{width:100%;height:100%;object-fit:cover;display:block}
+  .timg span{position:absolute;right:10px;bottom:8px;font-family:var(--mono);font-size:8.5px;letter-spacing:.25em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+
+  /* footer */
+  footer{
+    position:relative;z-index:40;background:var(--acc);color:#fff;
+    border-radius:50% 50% 0 0 / 7vw 7vw 0 0;box-shadow:0 -28px 70px rgba(10,15,25,.25);
+    min-height:72svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    padding:12vw 6vw 8vh;gap:3vh;
+  }
+  footer h2{font-weight:900;font-size:clamp(26px,3.8vw,54px);letter-spacing:.05em;line-height:1.6}
+  footer p{font-size:13.5px;line-height:2.1;max-width:44ch;opacity:.9}
+  footer .btn{
+    display:inline-block;background:#fff;color:var(--acc);text-decoration:none;
+    font-weight:700;font-size:14px;letter-spacing:.14em;padding:15px 38px;border-radius:999px;will-change:transform;
+  }
+  footer .back{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:#fff;opacity:.75;text-decoration:none}
+  footer .fine{margin-top:5vh;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;opacity:.6}
+
+  @media (max-width:820px){
+    .hwheel{width:min(84vw,330px)}
+    .chip{font-size:10px;padding:6px 12px;box-shadow:0 3px 12px rgba(10,15,25,.22)}
+    .ginner{grid-template-columns:1fr;gap:3vh;padding:16vw 6vw 6vw;align-content:center;height:auto;min-height:100svh}
+    .pstack{height:50svh}
+    .ph .cap b{font-size:16px}
+    .ph .cap i{font-size:11.5px}
+    .tools-grid{grid-template-columns:1fr;gap:5vw}
+    .topbar nav a:not(.cta){display:none}
+  }
+
+  /* ---------- モバイルメニュー（PCのナビが760px以下で消えるため） ---------- */
+  /* ページごとにトークン名が違う（index=--bone/--orange, 下層=--paper/--acc）ため
+     すべて fallback 付きで書く */
+  .menu-btn{
+    display:none;background:none;border:0;padding:6px 0;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--ink);cursor:pointer;
+  }
+  .menu-btn i{display:block;width:22px;height:9px;position:relative;font-style:normal}
+  .menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor}
+  .menu-btn i::before{top:0}
+  .menu-btn i::after{bottom:0}
+  #mmenu{
+    position:fixed;inset:0;z-index:220;color:var(--ink);
+    background:var(--bone,#FAFAF8);background:var(--paper,var(--bone,#FAFAF8));
+    display:flex;flex-direction:column;justify-content:center;padding:0 8vw;
+    opacity:0;visibility:hidden;transform:translateY(-10px);
+    transition:opacity .3s ease,transform .3s ease,visibility .3s;
+  }
+  #mmenu.open{opacity:1;visibility:visible;transform:none}
+  #mmenu .close{
+    position:absolute;top:24px;right:4vw;background:none;border:0;cursor:pointer;
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--ink);
+  }
+  #mmenu .brand{
+    position:absolute;top:20px;left:4vw;font-family:var(--jp);font-weight:900;font-size:21px;letter-spacing:.08em;
+  }
+  #mmenu .brand i{font-style:normal;color:#2456E6;color:var(--acc,var(--orange,#2456E6))}
+  #mmenu a.item{
+    display:flex;align-items:baseline;gap:16px;padding:20px 0;text-decoration:none;color:inherit;
+    border-bottom:1px solid rgba(18,20,23,.14);
+    font-family:var(--jp);font-weight:900;font-size:clamp(25px,7.6vw,33px);letter-spacing:.05em;
+  }
+  #mmenu a.item span{
+    font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.2em;
+    color:#2456E6;color:var(--acc,var(--orange,#2456E6));
+  }
+  #mmenu a.item[aria-current]{opacity:.4}
+  #mmenu .foot{margin-top:7vh;text-align:center}
+  #mmenu .foot .cta{
+    display:inline-block;text-decoration:none;color:#fff;font-weight:700;
+    background:#2456E6;background:var(--acc,var(--orange,#2456E6));
+    font-size:14px;letter-spacing:.14em;padding:15px 34px;border-radius:999px;
+  }
+  #mmenu .foot p{margin-top:26px;font-family:var(--mono);font-size:10px;letter-spacing:.25em;opacity:.5}
+  @media (max-width:760px){ .menu-btn{display:inline-flex} }
+  @media (min-width:761px){ #mmenu{display:none} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="index.html" data-hover>日光<i>溶材</i></a>
+  <nav>
+    <a href="index.html#flavors" data-hover>取扱い</a>
+    <a href="products.html" data-hover>製品</a>
+    <a href="makers.html" data-hover>メーカー</a>
+    <a href="company.html" data-hover>会社案内</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mmenu"><i></i>MENU</button>
+    <a href="index.html#contact" class="cta" data-hover>相談する</a>
+  </nav>
+</header>
+
+<!-- モバイルメニュー -->
+<div id="mmenu">
+  <button class="close" type="button">CLOSE</button>
+  <div class="brand">日光<i>溶材</i></div>
+  <nav>
+    <a class="item" href="index.html#flavors"><span>01</span>取扱い</a>
+    <a class="item" href="products.html" aria-current="page"><span>02</span>取扱ガス</a>
+    <a class="item" href="makers.html"><span>03</span>取扱メーカー</a>
+    <a class="item" href="company.html"><span>04</span>会社案内・沿革</a>
+  </nav>
+  <div class="foot">
+    <a class="cta" href="index.html#contact">相談する</a>
+    <p>NIKKO YOZAI CO., LTD. — SINCE 1971</p>
+  </div>
+</div>
+
+<section id="intro">
+  <div class="eyebrow">取扱ガス — USE CASES</div>
+  <h1>
+    <span class="line"><em>ガスは、<b>使われ方</b>で選ぶ。</em></span>
+    <span class="line"><em>現場の数だけ、答えがある。</em></span>
+  </h1>
+  <p class="lede">同じ酸素でも、切断の現場と水族館では選び方が違います。代表的な4種のガスを、実際の使われ方から紹介します。</p>
+  <div class="cue">SCROLL</div>
+</section>
+
+<section id="real">
+  <figure class="realphoto">
+    <img src="img/real_sizes.jpg" alt="大きさの異なるガス容器。アセチレン、液化炭酸ガス、窒素、アルゴン、酸素" width="1500" height="1255" loading="lazy">
+    <figcaption>容器の大きさは、使う量と現場に合わせて選ぶ。</figcaption>
+  </figure>
+</section>
+<div id="stack">
+
+  <!-- O2 -->
+  <div class="gwrap">
+    <section class="gcard c-o2" style="z-index:1">
+      <div class="ginner">
+        <div class="gmeta">
+          <div class="sym">O<s>₂</s></div>
+          <div class="gname">酸素<small>OXYGEN</small></div>
+          <p class="gdesc">鉄鋼や金属加工の高温燃焼を支える、産業の基本のガス。医療現場にも欠かせません。</p>
+          <div class="gstep"><span class="cur">01</span> / 04<small>USE CASE</small></div>
+        </div>
+        <div class="pwrap">
+          <div class="pstack">
+            <div class="ph"><img src="img/uc_c2h2.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>ガス切断・溶接</b><i>プロパンやアセチレンと組み合わせて高温燃焼をつくり、鉄鋼製造やガス切断・溶接の現場で金属を効率よく加工する。</i></div></div>
+            <div class="ph"><img src="img/uc_o2med.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>医療用酸素</b><i>医療用酸素の製造に使われ、病院や在宅医療など幅広い医療現場を支える。現場に欠かせないガスのひとつ。</i></div></div>
+            <div class="ph"><img src="img/uc_o2.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>水族館</b><i>大型水槽の魚や海洋生物が快適に暮らせるよう、水中へ酸素を供給している。生き物の環境を、ガスが下から支えている。</i></div></div>
+            <div class="ph" style="--tint:#1C7A6B;--tintop:.35"><img src="img/uc_o2.jpg" alt="" style="object-position:bottom"><div class="cap"><small>SAMPLE IMAGE</small><b>養殖業</b><i>魚やエビなどの生育を良くするため、酸素を溶かした水を使うことがある。収穫の質を決める、見えない裏方。</i></div></div>
+          </div>
+          <div class="hwheel"><div class="ring"></div>
+            <div class="chip">ガス切断・溶接</div>
+            <div class="chip">医療用酸素</div>
+            <div class="chip">水族館</div>
+            <div class="chip">養殖業</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Ar -->
+  <div class="gwrap">
+    <section class="gcard c-ar" style="z-index:2">
+      <div class="ginner">
+        <div class="gmeta">
+          <div class="sym">A<s>r</s></div>
+          <div class="gname">アルゴン<small>ARGON</small></div>
+          <p class="gdesc">溶接部を大気から守る不活性ガス。精密産業から住宅、美術品まで、「守る」仕事の専門家です。</p>
+          <div class="gstep"><span class="cur">01</span> / 04<small>USE CASE</small></div>
+        </div>
+        <div class="pwrap">
+          <div class="pstack">
+            <div class="ph"><img src="img/uc_ar.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>TIG・MIG溶接</b><i>ステンレスやアルミのTIG・MIG溶接で、溶接部を大気中の酸素や窒素から守るシールドガスとして使われる。仕上がりの美しさはこのガスが決める。</i></div></div>
+            <div class="ph"><img src="img/grain.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>半導体製造</b><i>半導体や精密機器の製造では、酸化を防ぐための不活性ガスとして使用されている。ミクロン単位の世界の空気を整える。</i></div></div>
+            <div class="ph"><img src="img/uc_h2.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>高性能断熱窓</b><i>住宅の高性能断熱窓（ペアガラス・トリプルガラス）には、ガラスの間にアルゴンが封入され、断熱性能を高めている。</i></div></div>
+            <div class="ph"><img src="img/steel.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>美術品の保存</b><i>展示ケースでは、美術品や文化財の酸化防止を目的としてアルゴンが利用されることもある。百年先へ渡すための封。</i></div></div>
+          </div>
+          <div class="hwheel"><div class="ring"></div>
+            <div class="chip">TIG・MIG溶接</div>
+            <div class="chip">半導体製造</div>
+            <div class="chip">高性能断熱窓</div>
+            <div class="chip">美術品の保存</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CO2 -->
+  <div class="gwrap">
+    <section class="gcard c-co2" style="z-index:3">
+      <div class="ginner">
+        <div class="gmeta">
+          <div class="sym">CO<s>₂</s></div>
+          <div class="gname">炭酸<small>CARBON DIOXIDE</small></div>
+          <p class="gdesc">溶接の現場から食卓、農業まで。いちばん身近なところで働いている産業ガスです。</p>
+          <div class="gstep"><span class="cur">01</span> / 04<small>USE CASE</small></div>
+        </div>
+        <div class="pwrap">
+          <div class="pstack">
+            <div class="ph"><img src="img/sparks.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>CO₂溶接</b><i>炭酸ガスアーク溶接のシールドガスとして、自動車部品や建築鉄骨などの製造現場で幅広く使われている。</i></div></div>
+            <div class="ph"><img src="img/uc_he.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>ドライアイス</b><i>ドライアイスの原料として、食品や医薬品の低温輸送を支えている。冷たさも、実はガスの仕事。</i></div></div>
+            <div class="ph" style="--tint:#E8A020;--tintop:.45"><img src="img/uc_o2.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>炭酸飲料</b><i>炭酸飲料の発泡剤として、あの喉ごしをつくる。人工炭酸泉や炭酸シャンプーなど、美容・健康分野でも活躍している。</i></div></div>
+            <div class="ph"><img src="img/uc_co2.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>植物工場</b><i>植物工場やビニールハウスでは濃度を高めて光合成を促進し、野菜やイチゴの収穫量向上に活用されている。</i></div></div>
+          </div>
+          <div class="hwheel"><div class="ring"></div>
+            <div class="chip">CO₂溶接</div>
+            <div class="chip">ドライアイス</div>
+            <div class="chip">炭酸飲料</div>
+            <div class="chip">植物工場</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- H2 -->
+  <div class="gwrap">
+    <section class="gcard c-h2" style="z-index:4">
+      <div class="ginner">
+        <div class="gmeta">
+          <div class="sym">H<s>₂</s></div>
+          <div class="gname">水素<small>HYDROGEN</small></div>
+          <p class="gdesc">次のエネルギーの主役。半導体の製造から宇宙開発まで、需要が広がり続けています。</p>
+          <div class="gstep"><span class="cur">01</span> / 04<small>USE CASE</small></div>
+        </div>
+        <div class="pwrap">
+          <div class="pstack">
+            <div class="ph" style="--tint:#2B3F9E;--tintop:.3"><img src="img/grain.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>半導体製造</b><i>半導体や電子部品の製造では還元ガスとして利用され、品質向上に貢献している。</i></div></div>
+            <div class="ph"><img src="img/flame.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>燃料電池</b><i>水素エネルギー関連設備や燃料電池の開発・実証実験で、需要が高まり続けている。次の産業の燃料庫。</i></div></div>
+            <div class="ph"><img src="img/uc_h2.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>燃料電池車</b><i>燃料電池車（FCV）は水素から電気をつくって走行し、走行時に排出されるのはほぼ水だけ。</i></div></div>
+            <div class="ph" style="--tint:#2B3F9E;--tintop:.45"><img src="img/sparks.jpg" alt=""><div class="cap"><small>SAMPLE IMAGE</small><b>H3ロケット</b><i>宇宙開発ではロケット燃料として液体水素が使われており、日本のH3ロケットなどにも活用されている。</i></div></div>
+          </div>
+          <div class="hwheel"><div class="ring"></div>
+            <div class="chip">半導体製造</div>
+            <div class="chip">燃料電池</div>
+            <div class="chip">燃料電池車</div>
+            <div class="chip">H3ロケット</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- その他の取扱い（シンプル） -->
+  <div class="gwrap simple">
+    <section class="gcard c-tools" style="z-index:5">
+      <div class="tools-inner">
+        <div class="eyebrow">その他の取扱い — PRODUCTS</div>
+        <h2>ガスのまわりも、ぜんぶ。</h2>
+        <div class="tools-grid">
+          <div class="tool"><div class="tno">01</div><h3>溶接材料</h3><p>溶接棒・ワイヤ・フラックス・関連資材。銘柄のご指定にも、母材からの選定相談にも。</p><div class="timg"><img src="img/uc_ar.jpg" alt=""><span>SAMPLE IMAGE</span></div></div>
+          <div class="tool"><div class="tno">02</div><h3>機器</h3><p>溶接機・切断機・調整器。FA機器は取り寄せにも対応します。</p><div class="timg"><img src="img/grain.jpg" alt=""><span>SAMPLE IMAGE</span></div></div>
+          <div class="tool"><div class="tno">03</div><h3>工具・安全用品</h3><p>ホース・保護具・消耗品。道具まわりの困りごとも、窓口ひとつで。</p><div class="timg"><img src="img/sparks.jpg" alt=""><span>SAMPLE IMAGE</span></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<footer>
+  <h2>この他にも、9種のガスを<br>取り扱っています。</h2>
+  <p>窒素・アセチレン・アンモニア・ヘリウム・LPガス。用途が決まっていなくても大丈夫です。使われ方から一緒に選びます。</p>
+  <a class="btn magnet" href="index.html#contact" data-hover>相談する</a>
+  <a class="back" href="index.html" data-hover>← トップへ戻る</a>
+  <div class="fine">© 株式会社日光溶材 — motion study（web_gen_lab 実験・写真はサンプル・文面はクライアント原稿R1より）</div>
+</footer>
+
+<svg id="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.04"/></feComponentTransfer></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* smooth scroll */
+const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.75 });  // 流れすぎ対策: 減速
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+
+/* cursor */
+const cursor = document.getElementById('cursor');
+const dot = document.getElementById('cursor-dot');
+let mx = innerWidth/2, my = innerHeight/2, cx = mx, cy = my;
+addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY;
+  dot.style.transform = `translate(${mx}px,${my}px)`; });
+gsap.ticker.add(() => {
+  cx += (mx - cx) * 0.14; cy += (my - cy) * 0.14;
+  cursor.style.transform = `translate(${cx}px,${cy}px)`;
+});
+document.querySelectorAll('[data-hover]').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+});
+
+/* intro reveal */
+gsap.from('#intro h1 .line em', { yPercent: 110, duration: 1, stagger: 0.1, ease: 'power4.out', delay: 0.15 });
+gsap.from('#intro .lede, #intro .eyebrow', { opacity: 0, y: 16, duration: 0.8, delay: 0.5 });
+
+/* ============ C案: 半円ホイール × 写真パネル縦スライド ============ */
+const STEP_DEG = 36;   // チップ間の角度
+document.querySelectorAll('.gwrap').forEach(wrap => {
+  const chips = [...wrap.querySelectorAll('.chip')];
+  const phs = [...wrap.querySelectorAll('.ph')];
+  const cur = wrap.querySelector('.cur');
+  const wheel = wrap.querySelector('.hwheel');
+
+  /* 入場の「ぽんっ」（全カード共通） */
+  if (!reduced) {
+    gsap.from(wrap.querySelector('.ginner, .tools-inner'), {
+      y: 70, scale: 0.95, opacity: 0.3, duration: 0.7, ease: 'back.out(1.3)',
+      scrollTrigger: { trigger: wrap, start: 'top 78%' }
+    });
+  }
+  if (!chips.length) return;   // シンプルカードはここまで
+
+  const N = chips.length;
+  const proxy = { p: 0 };
+
+  function render() {
+    const r = wheel.offsetWidth / 2;
+    chips.forEach((ch, i) => {
+      const deg = (i - proxy.p) * STEP_DEG;          // 0°=9時方向が現役。pが進むと時計回り（下→9時→上）
+      const a = deg * Math.PI / 180;
+      const x = -Math.cos(a) * r, y = Math.sin(a) * r;
+      const d = Math.abs(deg);
+      const act = Math.max(0, 1 - d / STEP_DEG);
+      ch.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(${0.84 + act * 0.28})`;
+      ch.style.opacity = Math.max(0.15, 0.3 + act * 0.7) * (d > 90 ? 0.4 : 1);
+      ch.classList.toggle('on', d < STEP_DEG / 2);
+    });
+    phs.forEach((el, i) => {
+      el.style.transform = `translateY(${(i - proxy.p) * 102}%)`;
+    });
+    cur.textContent = String(Math.min(Math.round(proxy.p), N - 1) + 1).padStart(2, '0');
+  }
+  render();
+  addEventListener('resize', render);
+
+  gsap.to(proxy, {
+    p: N - 1, ease: 'none', onUpdate: render,
+    scrollTrigger: {
+      trigger: wrap,
+      start: 'top top',
+      end: () => '+=' + (wrap.offsetHeight - innerHeight * 3),  // 末尾100vh=一呼吸+次カード入場
+      scrub: 0.6,
+      snap: reduced ? false : { snapTo: 1 / (N - 1), duration: { min: 0.15, max: 0.4 }, ease: 'power2.out' },
+      invalidateOnRefresh: true
+    }
+  });
+});
+
+/* footer magnet */
+if (!reduced) {
+  document.querySelectorAll('.magnet').forEach(b => {
+    b.addEventListener('mousemove', e => {
+      const r = b.getBoundingClientRect();
+      gsap.to(b, { x: (e.clientX - r.left - r.width/2) * 0.3, y: (e.clientY - r.top - r.height/2) * 0.3, duration: 0.3 });
+    });
+    b.addEventListener('mouseleave', () => gsap.to(b, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1,0.4)' }));
+  });
+}
+</script>
+
+<script>
+/* モバイルメニュー（外部依存なし——CDNが落ちても開閉する） */
+(function () {
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('mmenu');
+  if (!btn || !menu) return;
+  function set(open) {
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () { set(true); });
+  menu.querySelector('.close').addEventListener('click', function () { set(false); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', function () { if (innerWidth > 760) set(false); });
+})();
+</script>
+</body>
+</html>
