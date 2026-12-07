@@ -55,6 +55,15 @@
 
   #real{padding:0 4vw 12vh}
   .realphoto{margin:0;max-width:980px}
+  /* 受領写真のギャラリー（2026-12-07・画質は問わず入れられる所に入れる方針） */
+  .pgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:0}
+  .pgal figure{margin:0;min-width:0}
+  .pgal img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#E4E7E5}
+  .pgal figcaption{margin-top:8px;font-size:11.5px;line-height:1.6;opacity:.72}
+  .pgal.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pgal.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:820px){ .pgal,.pgal.c4,.pgal.c3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .pgal figcaption{font-size:10.5px} }
+  #real .pgal{margin-top:5vh;max-width:1280px}
   .realphoto img{display:block;width:100%;height:auto;aspect-ratio:1500/1255;object-fit:cover;border-radius:14px;background:#EFF1F0}
   .realphoto figcaption{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;opacity:.6}
   #intro{min-height:78svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4vw 12vh;position:relative}
@@ -193,6 +202,10 @@
     .ph .cap b{font-size:16px}
     .ph .cap i{font-size:11.5px}
     .tools-grid{grid-template-columns:1fr;gap:5vw}
+    /* スマホ幅では 3 件を縦に積むと 1 画面に収まらず 3 件目が切れるため、この区画だけ固定をやめて流す */
+    .gwrap.simple{height:auto}
+    .gwrap.simple .gcard{position:relative;height:auto;overflow:visible}
+    .tools-inner{height:auto;justify-content:flex-start;padding:24vw 6vw 16vw}
     .topbar nav a:not(.cta){display:none}
   }
 
@@ -289,6 +302,20 @@
     <img src="img/real_sizes.jpg" alt="大きさの異なるガス容器。アセチレン、液化炭酸ガス、窒素、アルゴン、酸素" width="1500" height="1255" loading="lazy">
     <figcaption>容器の大きさは、使う量と現場に合わせて選ぶ。</figcaption>
   </figure>
+  <div class="pgal">
+    <figure><img src="img/ph_truck2.jpg" alt="容器を積んだ配送車と、充填所に並ぶ容器" width="1200" height="900" loading="lazy"><figcaption>配送車と、充填所に並ぶ容器</figcaption></figure>
+    <figure><img src="img/ph_lift.jpg" alt="配送車の昇降機に載った窒素・液化炭酸ガス・アルゴン・酸素の容器" width="1200" height="900" loading="lazy"><figcaption>昇降機で積み降ろしする</figcaption></figure>
+    <figure><img src="img/ph_truck3.jpg" alt="液化ガスの大型容器を積んだ配送車" width="1200" height="720" loading="lazy"><figcaption>液化ガスの大型容器を積んだところ</figcaption></figure>
+    <figure><img src="img/ph_lgc3.jpg" alt="液化炭酸ガスと液化窒素の大型容器、後ろに配送車" width="1200" height="900" loading="lazy"><figcaption>液化炭酸ガス・液化窒素</figcaption></figure>
+    <figure><img src="img/ph_lgc_b.jpg" alt="配送車と、液化酸素・液化炭酸ガス・液化窒素の大型容器" width="800" height="600" loading="lazy"><figcaption>液化酸素・液化炭酸ガス・液化窒素</figcaption></figure>
+    <figure><img src="img/ph_c2h2.jpg" alt="配送車と、茶色のアセチレンガスの容器 6 本" width="800" height="600" loading="lazy"><figcaption>アセチレンガス</figcaption></figure>
+    <figure><img src="img/ph_n2ar.jpg" alt="配送車と、窒素ガス・アルゴンガス・液化炭酸ガスの容器" width="551" height="480" loading="lazy"><figcaption>窒素・アルゴン・液化炭酸ガス</figcaption></figure>
+    <figure><img src="img/ph_gc_o2.jpg" alt="屋外に並ぶ黒い酸素ガスの容器と、混合ガスの容器" width="1200" height="800" loading="lazy"><figcaption>酸素ガス・混合ガス</figcaption></figure>
+    <figure><img src="img/ph_gc_o2c.jpg" alt="黒い酸素ガスの容器。㈱日光溶材と刷られている" width="1200" height="800" loading="lazy"><figcaption>酸素ガスの容器</figcaption></figure>
+    <figure><img src="img/ph_k_ar.jpg" alt="アルゴンガスと窒素ガスの容器" width="1200" height="800" loading="lazy"><figcaption>アルゴンガス（北関東営業所）</figcaption></figure>
+    <figure><img src="img/ph_k_h2.jpg" alt="水素ガス、液化炭酸ガス、酸素ガスなどの容器" width="1200" height="800" loading="lazy"><figcaption>水素ガスほか（北関東営業所）</figcaption></figure>
+    <figure><img src="img/ph_k_laser.jpg" alt="レーザーガスの容器" width="1200" height="800" loading="lazy"><figcaption>レーザーガス（北関東営業所）</figcaption></figure>
+  </div>
 </section>
 <div id="stack">
 
@@ -415,9 +442,9 @@
         <div class="eyebrow">その他の取扱い — PRODUCTS</div>
         <h2>ガスのまわりも、ぜんぶ。</h2>
         <div class="tools-grid">
-          <div class="tool"><div class="tno">01</div><h3>溶接材料</h3><p>溶接棒・ワイヤ・フラックス・関連資材。銘柄のご指定にも、母材からの選定相談にも。</p><div class="timg"><img src="img/uc_ar.jpg" alt=""><span>SAMPLE IMAGE</span></div></div>
-          <div class="tool"><div class="tno">02</div><h3>機器</h3><p>溶接機・切断機・調整器。FA機器は取り寄せにも対応します。</p><div class="timg"><img src="img/grain.jpg" alt=""><span>SAMPLE IMAGE</span></div></div>
-          <div class="tool"><div class="tno">03</div><h3>工具・安全用品</h3><p>ホース・保護具・消耗品。道具まわりの困りごとも、窓口ひとつで。</p><div class="timg"><img src="img/sparks.jpg" alt=""><span>SAMPLE IMAGE</span></div></div>
+          <div class="tool"><div class="tno">01</div><h3>溶接材料</h3><p>溶接棒・ワイヤ・フラックス・関連資材。銘柄のご指定にも、母材からの選定相談にも。</p><div class="timg"><img src="img/ph_hq_wh2.jpg" alt="本社倉庫の棚に並ぶ溶接材料の箱" loading="lazy"><span>本社倉庫</span></div></div>
+          <div class="tool"><div class="tno">02</div><h3>機器</h3><p>溶接機・切断機・調整器。FA機器は取り寄せにも対応します。</p><div class="timg"><img src="img/ph_k_shutter.jpg" alt="溶接用ロボット・溶接機と書かれた北関東営業所のシャッター" loading="lazy"><span>北関東営業所</span></div></div>
+          <div class="tool"><div class="tno">03</div><h3>工具・安全用品</h3><p>ホース・保護具・消耗品。道具まわりの困りごとも、窓口ひとつで。</p><div class="timg"><img src="img/ph_hq_wh1.jpg" alt="本社倉庫に積まれた資材の箱" loading="lazy"><span>本社倉庫</span></div></div>
         </div>
       </div>
     </section>

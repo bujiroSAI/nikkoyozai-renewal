@@ -77,6 +77,21 @@
   #message .sign b{font-weight:900;font-size:20px;letter-spacing:.1em}
 
   /* 会社概要 */
+  /* 受領写真のギャラリー（2026-12-07・画質は問わず入れられる所に入れる方針） */
+  .pgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:0}
+  .pgal figure{margin:0;min-width:0}
+  .pgal img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#E4E7E5}
+  .pgal figcaption{margin-top:8px;font-size:11.5px;line-height:1.6;opacity:.72}
+  .pgal.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pgal.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:820px){ .pgal,.pgal.c4,.pgal.c3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .pgal figcaption{font-size:10.5px} }
+  .mplate{margin:5vh 0 0;max-width:440px}
+  .mplate img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+  .office .ophoto{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:22px;background:#E4E7E5}
+  #photos{padding:0 4vw 14vh}
+  #photos .head{margin-bottom:5vh}
+  #photos h3{font-weight:900;font-size:clamp(15px,1.4vw,19px);letter-spacing:.06em;margin:6vh 0 2.4vh}
+  #photos h3:first-of-type{margin-top:0}
   #profile{padding:8vh 4vw 6vh}
   #profile .head{margin-bottom:6vh}
   table{width:100%;border-collapse:collapse;max-width:880px}
@@ -95,7 +110,7 @@
   .office-note{margin-top:3vh;font-size:12.5px;line-height:2;opacity:.65;max-width:60ch}
 
   /* 沿革 */
-  #story{padding:8vh 4vw 14vh}
+  #story{padding:8vh 4vw 10vh}
   #story .head{margin-bottom:6vh;display:flex;justify-content:space-between;align-items:flex-end}
   #story h2{font-weight:900;font-size:clamp(28px,4vw,56px);letter-spacing:.03em}
   .year{
@@ -212,6 +227,7 @@
   <div>
     <div class="eyebrow" style="margin-bottom:3vh">01 — 代表メッセージ</div>
     <h2>売ることより先に、<br>聞くことを。</h2>
+    <figure class="mplate"><img src="img/ph_hq_plate.jpg" alt="本社の門にある「株式会社日光溶材」の銘板" width="1200" height="800" loading="lazy"></figure>
   </div>
   <div>
     <p class="msg">昭和46年の創業から、私たちは川口の現場とともに歩んできました。ガスも溶材も、それだけでは何もつくれません。使う人の手があって、初めて仕事になります。だから私たちは、売ることよりも先に、現場の話を聞くことを大切にしてきました。草木を育む日光のように、目立たなくても、なくてはならない存在であること。取引の大小にかかわらず、同じ距離で。これからも変わらず、現場のそばにいます。<span style="font-family:var(--mono);font-size:11px;opacity:.5">（※サンプル文面。代表挨拶の原稿を受領後に差し替え）</span></p>
@@ -238,11 +254,13 @@
   </div>
   <div class="office-grid">
     <div class="office rev">
+      <img class="ophoto" src="img/ph_hq.jpg" alt="本社社屋の外観" width="1200" height="800" loading="lazy">
       <h3>本社</h3>
       <p>〒332-0004<br>埼玉県川口市領家1-17-2</p>
       <p class="tel">TEL 048-224-2151</p>
     </div>
     <div class="office rev">
+      <img class="ophoto" src="img/ph_k_bldg.jpg" alt="北関東営業所の社屋の外観" width="1200" height="640" loading="lazy">
       <h3>北関東営業所</h3>
       <p>〒347-0032<br>埼玉県加須市花崎3-8-4</p>
       <p class="tel">TEL 0480-65-9635</p>
@@ -265,6 +283,37 @@
   <div class="year"><span class="y">1993<small>平成5年4月</small></span><p>株式会社神戸製鋼所の地区代理店となる。</p></div>
   <div class="year"><span class="y">2008<small>平成20年10月</small></span><p>小林 克徳が代表取締役に就任。</p></div>
   <div class="year"><span class="y">2020<small>令和2年1月</small></span><p>埼玉県川口市領家1-17-2に本社社屋（現社屋）が完成。</p></div>
+</section>
+
+<section id="photos">
+  <div class="head">
+    <div class="eyebrow">05 — 写真</div>
+  </div>
+  <h3>本社（川口市領家）</h3>
+  <div class="pgal">
+    <figure><img src="img/ph_hq_old.jpg" alt="取扱いメーカーの看板を掲げた本社の事務所棟" width="1200" height="800" loading="lazy"><figcaption>事務所棟と看板</figcaption></figure>
+    <figure><img src="img/ph_hq_office.jpg" alt="本社の事務所の中" width="1200" height="938" loading="lazy"><figcaption>事務所</figcaption></figure>
+    <figure><img src="img/ph_hq_entry.jpg" alt="本社社屋の玄関" width="1200" height="800" loading="lazy"><figcaption>玄関</figcaption></figure>
+    <figure><img src="img/ph_hq_yard.jpg" alt="本社の容器置場に並ぶ容器" width="1200" height="800" loading="lazy"><figcaption>容器置場</figcaption></figure>
+    <figure><img src="img/ph_hq_cyl.jpg" alt="窒素ガス、液化炭酸ガスなど大きさの異なる容器" width="1200" height="800" loading="lazy"><figcaption>容器</figcaption></figure>
+    <figure><img src="img/ph_hq_wh1.jpg" alt="本社倉庫に積まれた資材の箱" width="1200" height="800" loading="lazy"><figcaption>倉庫</figcaption></figure>
+  </div>
+  <h3>北関東営業所（加須市花崎）</h3>
+  <div class="pgal">
+    <figure><img src="img/ph_k_plate.jpg" alt="「株式会社日光溶材 北関東営業所」の銘板" width="1200" height="800" loading="lazy"><figcaption>銘板</figcaption></figure>
+    <figure><img src="img/ph_k_sign2.jpg" alt="取扱いメーカーの名前が並ぶ北関東営業所の看板" width="1200" height="800" loading="lazy"><figcaption>看板</figcaption></figure>
+    <figure><img src="img/ph_k_shutter.jpg" alt="溶接用ロボット・溶接機と書かれたシャッター" width="1200" height="800" loading="lazy"><figcaption>倉庫のシャッター</figcaption></figure>
+    <figure><img src="img/ph_k_store.jpg" alt="立入禁止・火気厳禁の札がある容器置場" width="1200" height="800" loading="lazy"><figcaption>容器置場</figcaption></figure>
+    <figure><img src="img/ph_k_ar.jpg" alt="アルゴンガスと窒素ガスの容器" width="1200" height="800" loading="lazy"><figcaption>アルゴンガスの容器</figcaption></figure>
+    <figure><img src="img/ph_k_mural.jpg" alt="工具を描いた壁画のある建物" width="1200" height="800" loading="lazy"><figcaption>敷地内の壁画</figcaption></figure>
+  </div>
+  <h3>充填所（川口總合ガスセンター）</h3>
+  <div class="pgal">
+    <figure><img src="img/ph_gc_o2b.jpg" alt="充填所に並ぶ、㈱日光溶材と刷られた黒い酸素ガスの容器" width="1200" height="800" loading="lazy"><figcaption>酸素ガスの容器</figcaption></figure>
+    <figure><img src="img/ph_gc_o2.jpg" alt="屋外に並ぶ酸素ガスと混合ガスの容器" width="1200" height="800" loading="lazy"><figcaption>酸素ガス・混合ガス</figcaption></figure>
+    <figure><img src="img/ph_truck2.jpg" alt="容器を積んだ配送車と、充填所に並ぶ容器" width="1200" height="900" loading="lazy"><figcaption>配送車</figcaption></figure>
+    <figure><img src="img/ph_lgc3.jpg" alt="液化炭酸ガスと液化窒素の大型容器、後ろに配送車" width="1200" height="900" loading="lazy"><figcaption>液化ガスの大型容器</figcaption></figure>
+  </div>
 </section>
 
 <footer>
