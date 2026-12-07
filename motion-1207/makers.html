@@ -155,7 +155,7 @@
   #list{padding:4vh 4vw 14vh}
   #list .head{margin-top:7vh}
   .mklist{border-top:1px solid var(--ink)}
-  .mk{display:grid;grid-template-columns:1.5fr 1fr auto;gap:2vw;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--hair);text-decoration:none;color:var(--ink)}
+  .mk{display:grid;grid-template-columns:1.5fr 1fr;gap:2vw;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--hair);text-decoration:none;color:var(--ink)}
   .mk .n{font-weight:700;font-size:clamp(16px,1.5vw,21px);letter-spacing:.03em}
   .mk .n small{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.1em;opacity:.6;margin-top:6px}
   .mk .c{font-size:13px;opacity:.7}
@@ -163,7 +163,7 @@
   @media (max-width:820px){
     .fgrid{grid-template-columns:1fr;gap:16px}
     .fcard{padding:30px 26px;min-height:0}
-    .mk{grid-template-columns:1fr auto;gap:4px 12px}
+    .mk{grid-template-columns:1fr;gap:4px 12px}
     .mk .c{grid-column:1;grid-row:2}
     .mk .go{grid-column:2;grid-row:1}
   }
@@ -250,7 +250,7 @@
   <h1>
     <span class="line"><em>取扱<b>メーカー</b>。</em></span>
   </h1>
-  <p class="lede">溶接機・溶接材料・高圧ガス・工具の各メーカー品を取り扱っています。製品の仕様は、各社の公式サイトでご確認いただけます。</p>
+  <p class="lede">溶接機・溶接材料・高圧ガス・工具の各メーカー品を取り扱っています。</p>
   <p class="draft">※ 掲載メーカーは確認中（旧サイトの事業案内・関連リンクをもとにした案）</p>
 </section>
 
@@ -288,32 +288,32 @@
     <div class="eyebrow">02 — 溶接材料</div>
   </div>
   <div class="mklist">
-    <a class="mk" href="https://www.kobelco.co.jp/products/welding/" target="_blank" rel="noopener" data-hover><span class="n">株式会社神戸製鋼所<small>1972年 特約代理店／1993年 地区代理店</small></span><span class="c">溶接材料</span><span class="go">公式サイト ↗</span></a>
-    <a class="mk" href="https://www.weld.nipponsteel.com/" target="_blank" rel="noopener" data-hover><span class="n">日鉄溶接工業株式会社</span><span class="c">溶接材料</span><span class="go">公式サイト ↗</span></a>
-    <a class="mk" href="https://www.nihonwel.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">日本ウェルディング・ロッド株式会社</span><span class="c">溶接材料</span><span class="go">公式サイト ↗</span></a>
+    <div class="mk"><span class="n">株式会社神戸製鋼所<small>1972年 特約代理店／1993年 地区代理店</small></span><span class="c">溶接材料</span></div>
+    <div class="mk"><span class="n">日鉄溶接工業株式会社</span><span class="c">溶接材料</span></div>
+    <div class="mk"><span class="n">日本ウェルディング・ロッド株式会社</span><span class="c">溶接材料</span></div>
   </div>
   <div class="head">
     <div class="eyebrow">03 — 高圧ガス・ガス機器</div>
   </div>
   <div class="mklist">
-    <a class="mk" href="https://koike-japan.com/" target="_blank" rel="noopener" data-hover><span class="n">小池酸素工業株式会社</span><span class="c">高圧ガス・溶断機器</span><span class="go">公式サイト ↗</span></a>
-    <a class="mk" href="https://www.koike-medical.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">株式会社小池メディカル</span><span class="c">医療用ガス・医療機器</span><span class="go">公式サイト ↗</span></a>
-    <a class="mk" href="https://www.kck.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">小池化学株式会社</span><span class="c">高圧ガス</span><span class="go">公式サイト ↗</span></a>
-    <a class="mk" href="https://www.koatsugas.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">高圧ガス工業株式会社</span><span class="c">高圧ガス</span><span class="go">公式サイト ↗</span></a>
-    <a class="mk" href="https://www.jomo.n-eco.jp.nipponsanso.com/" target="_blank" rel="noopener" data-hover><span class="n">上毛天然瓦斯工業株式会社</span><span class="c">高圧ガス</span><span class="go">公式サイト ↗</span></a>
-    <a class="mk" href="https://www.chiyoda-seiki.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">千代田精機株式会社</span><span class="c">圧力調整器・ガス機器</span><span class="go">公式サイト ↗</span></a>
+    <div class="mk"><span class="n">小池酸素工業株式会社</span><span class="c">高圧ガス・溶断機器</span></div>
+    <div class="mk"><span class="n">株式会社小池メディカル</span><span class="c">医療用ガス・医療機器</span></div>
+    <div class="mk"><span class="n">小池化学株式会社</span><span class="c">高圧ガス</span></div>
+    <div class="mk"><span class="n">高圧ガス工業株式会社</span><span class="c">高圧ガス</span></div>
+    <div class="mk"><span class="n">上毛天然瓦斯工業株式会社</span><span class="c">高圧ガス</span></div>
+    <div class="mk"><span class="n">千代田精機株式会社</span><span class="c">圧力調整器・ガス機器</span></div>
   </div>
   <div class="head">
     <div class="eyebrow">04 — 工具・機器・資材</div>
   </div>
   <div class="mklist">
-    <a class="mk" href="https://www.makita.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">株式会社マキタ</span><span class="c">電動工具</span><span class="go">公式サイト ↗</span></a>
-    <a class="mk" href="https://www.hikoki-powertools.jp/" target="_blank" rel="noopener" data-hover><span class="n">工機ホールディングス株式会社</span><span class="c">電動工具（HiKOKI）</span><span class="go">公式サイト ↗</span></a>
-    <a class="mk" href="https://www.daikin.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">ダイキン工業株式会社</span><span class="c">空調機器・冷媒</span><span class="go">公式サイト ↗</span></a>
-    <a class="mk" href="https://www.trusco.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">トラスコ中山株式会社</span><span class="c">工具・作業用品</span><span class="go">公式サイト ↗</span></a>
-    <a class="mk" href="https://mac-exe.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">マツモト産業株式会社</span><span class="c">溶接・産業機器</span><span class="go">公式サイト ↗</span></a>
-    <a class="mk" href="https://www.newregiston.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">ニューレジストン株式会社</span><span class="c">研削・切断砥石</span><span class="go">公式サイト ↗</span></a>
-    <a class="mk" href="https://www.daia-net.co.jp/" target="_blank" rel="noopener" data-hover><span class="n">株式会社ダイア</span><span class="c">圧接・鉄筋加工機器</span><span class="go">公式サイト ↗</span></a>
+    <div class="mk"><span class="n">株式会社マキタ</span><span class="c">電動工具</span></div>
+    <div class="mk"><span class="n">工機ホールディングス株式会社</span><span class="c">電動工具（HiKOKI）</span></div>
+    <div class="mk"><span class="n">ダイキン工業株式会社</span><span class="c">空調機器・冷媒</span></div>
+    <div class="mk"><span class="n">トラスコ中山株式会社</span><span class="c">工具・作業用品</span></div>
+    <div class="mk"><span class="n">マツモト産業株式会社</span><span class="c">溶接・産業機器</span></div>
+    <div class="mk"><span class="n">ニューレジストン株式会社</span><span class="c">研削・切断砥石</span></div>
+    <div class="mk"><span class="n">株式会社ダイア</span><span class="c">圧接・鉄筋加工機器</span></div>
   </div>
 </section>
 <footer>
