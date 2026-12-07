@@ -119,6 +119,13 @@
   .gmeta .gname{margin-top:12px;font-weight:900;font-size:clamp(20px,2.2vw,30px);letter-spacing:.06em}
   .gmeta .gname small{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.3em;margin-top:8px;opacity:.6}
   .gmeta .gdesc{margin-top:2.6vh;font-size:13.5px;line-height:2.05;max-width:34ch}
+  /* 実物の小さい写真（12/7 受領・元画像が最大 800×600 なので小さく使う） */
+  .gown{margin:2.6vh 0 0;width:200px;max-width:60%}
+  .gown img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+  .gown figcaption{margin-top:7px;font-size:11px;line-height:1.6;opacity:.75}
+  .gown figcaption b{display:block;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.2em;opacity:.8}
+  @media (min-width:821px) and (max-height:760px){ .gown{width:140px} }
+  @media (min-width:821px) and (max-height:640px){ .gown{display:none} }   /* 背の低い画面では欄が切れるので出さない */
   .gmeta .gstep{margin-top:3.4vh;font-family:var(--mono);font-size:13px;letter-spacing:.2em}
   .gmeta .gstep .cur{font-size:26px;color:var(--acc)}
   .c-h2 .gmeta .gstep .cur{color:#7FA0FF}
@@ -175,6 +182,14 @@
     .chip{font-size:10px;padding:6px 12px;box-shadow:0 3px 12px rgba(10,15,25,.22)}
     .ginner{grid-template-columns:1fr;gap:3vh;padding:16vw 6vw 6vw;align-content:center;height:auto;min-height:100svh}
     .pstack{height:50svh}
+    /* 写真は記号・名前の右に置き、説明文は必ずその下から始める（重なり防止） */
+    .gmeta{display:grid;grid-template-columns:minmax(0,1fr) 118px;column-gap:12px}
+    .gmeta .sym{grid-column:1;grid-row:1}
+    .gmeta .gname{grid-column:1;grid-row:2}
+    .gown{grid-column:2;grid-row:1 / 3;width:auto;max-width:none;margin:0}
+    .gmeta .gdesc{grid-column:1 / -1;grid-row:3}
+    .gmeta .gstep{grid-column:1 / -1;grid-row:4}
+    .gown figcaption{font-size:10px}
     .ph .cap b{font-size:16px}
     .ph .cap i{font-size:11.5px}
     .tools-grid{grid-template-columns:1fr;gap:5vw}
@@ -285,6 +300,7 @@
           <div class="sym">O<s>₂</s></div>
           <div class="gname">酸素<small>OXYGEN</small></div>
           <p class="gdesc">鉄鋼や金属加工の高温燃焼を支える、産業の基本のガス。医療現場にも欠かせません。</p>
+          <figure class="gown"><img src="img/own_o2.jpg" alt="配送車と、黒い酸素ガスの容器 8 本" width="320" height="240" loading="lazy"><figcaption><b>当社の容器</b>黒い容器が酸素ガス</figcaption></figure>
           <div class="gstep"><span class="cur">01</span> / 04<small>USE CASE</small></div>
         </div>
         <div class="pwrap">
@@ -313,6 +329,7 @@
           <div class="sym">A<s>r</s></div>
           <div class="gname">アルゴン<small>ARGON</small></div>
           <p class="gdesc">溶接部を大気から守る不活性ガス。精密産業から住宅、美術品まで、「守る」仕事の専門家です。</p>
+          <figure class="gown"><img src="img/own_ar.jpg" alt="窒素ガス、アルゴンガス、液化炭酸ガスの容器" width="400" height="300" loading="lazy"><figcaption><b>当社の容器</b>中央の灰緑がアルゴン</figcaption></figure>
           <div class="gstep"><span class="cur">01</span> / 04<small>USE CASE</small></div>
         </div>
         <div class="pwrap">
@@ -341,6 +358,7 @@
           <div class="sym">CO<s>₂</s></div>
           <div class="gname">炭酸<small>CARBON DIOXIDE</small></div>
           <p class="gdesc">溶接の現場から食卓、農業まで。いちばん身近なところで働いている産業ガスです。</p>
+          <figure class="gown"><img src="img/own_co2.jpg" alt="アルゴンガスと、緑の液化炭酸ガスの容器" width="340" height="255" loading="lazy"><figcaption><b>当社の容器</b>緑の容器が液化炭酸ガス</figcaption></figure>
           <div class="gstep"><span class="cur">01</span> / 04<small>USE CASE</small></div>
         </div>
         <div class="pwrap">
@@ -369,6 +387,7 @@
           <div class="sym">H<s>₂</s></div>
           <div class="gname">水素<small>HYDROGEN</small></div>
           <p class="gdesc">次のエネルギーの主役。半導体の製造から宇宙開発まで、需要が広がり続けています。</p>
+          <figure class="gown"><img src="img/own_h2.jpg" alt="配送車と、エルタン、赤い水素ガスの容器" width="400" height="300" loading="lazy"><figcaption><b>当社の容器</b>赤い容器が水素ガス</figcaption></figure>
           <div class="gstep"><span class="cur">01</span> / 04<small>USE CASE</small></div>
         </div>
         <div class="pwrap">
